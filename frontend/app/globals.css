@@ -1,38 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --font-sans: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --font-sans: ui-rounded, "SF Pro Rounded", "Nunito", "Avenir Next", "DM Sans", system-ui, "Segoe UI", sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --ink: #2f2a27;
-  --muted: #8d847c;
-  --canvas: #f7f0e7;
-  --paper: rgba(255, 251, 244, 0.82);
-  --line: rgba(117, 91, 70, 0.18);
-  --coral: #eb7c6b;
-  --lavender: #8d6bcc;
-  --sage: #769d74;
-  --shadow: 0 18px 48px rgba(87, 62, 43, 0.06);
+  --ink: #e3f1f1;
+  --muted: #8fb0b8;
+  --canvas: #06131b;
+  --paper: rgba(13, 34, 47, 0.78);
+  --line: rgba(140, 205, 215, 0.16);
+  --coral: #51d6d2;
+  --lavender: #97a4f7;
+  --sage: #6fd1a3;
+  --shadow: 0 18px 48px rgba(0, 4, 8, 0.45);
 }
 
 * { box-sizing: border-box; }
 
-html { background: #e9ddd0; }
+html { background: #050e14; }
 
 body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at 48% 22%, rgba(255, 255, 255, 0.96), transparent 34%),
-    linear-gradient(135deg, #f7f1e8, #fdf9f2 48%, #f2e9dd);
+    radial-gradient(circle at 48% 18%, rgba(30, 155, 161, 0.16), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(114, 120, 197, 0.12), transparent 38%),
+    linear-gradient(160deg, #081a24, #050e14 55%, #07141c);
   color: var(--ink);
   font-family: var(--font-sans), sans-serif;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 button, input { font: inherit; }
 button { color: inherit; }
 button:focus-visible, input:focus-visible, canvas:focus-visible {
-  outline: 2px solid #8b6fc4;
+  outline: 2px solid #97a4f7;
   outline-offset: 3px;
 }
 
@@ -57,16 +58,16 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   padding: 10px 10px 10px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255, 251, 244, 0.96);
-  box-shadow: 0 14px 40px rgba(87, 62, 43, 0.16);
+  background: rgba(9, 15, 19, 0.96);
+  box-shadow: 0 14px 40px rgba(0, 3, 6, 0.48);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 15px;
   pointer-events: auto;
   animation: toast-in 180ms ease-out;
 }
 
 .toast-message.success > svg { color: var(--sage); }
-.toast-message.error > svg { color: #b44; }
+.toast-message.error > svg { color: #f2766d; }
 
 .toast-message button {
   width: 30px;
@@ -79,7 +80,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   cursor: pointer;
 }
 
-.toast-message button:hover { background: rgba(117, 91, 70, 0.08); }
+.toast-message button:hover { background: rgba(39, 59, 73, 0.08); }
 
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(8px); }
@@ -126,7 +127,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   font-style: italic;
   letter-spacing: .01em;
 }
-.brand em { font-size: 12px; white-space: nowrap; }
+.brand em { font-size: 14px; white-space: nowrap; }
 
 .main-nav {
   display: flex;
@@ -146,7 +147,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   cursor: pointer;
   white-space: nowrap;
 }
-.main-nav button.active { background: rgba(238, 124, 106, .075); box-shadow: inset 0 0 0 1px rgba(215, 112, 91, .12); }
+.main-nav button.active { background: rgba(23, 144, 151, 0.075); box-shadow: inset 0 0 0 1px rgba(38, 217, 217, 0.192); }
 
 .search-box {
   justify-self: end;
@@ -158,11 +159,11 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   gap: 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255,255,255,.28);
+  background: rgba(255, 255, 255, 0.154);
   color: var(--muted);
 }
-.search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
-.search-box input::placeholder { color: #a49b93; }
+.search-box input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 14px; }
+.search-box input::placeholder { color: #81a5ae; }
 
 .profile, .mobile-library-trigger {
   display: flex;
@@ -175,14 +176,14 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
 .profile span {
   width: 38px;
   height: 38px;
-  border: 1px solid rgba(82,64,50,.5);
+  border: 1px solid rgba(151, 205, 216, 0.5);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #c46854, #efb59c);
+  background: linear-gradient(140deg, #0c9f98, #0c9f98);
   color: white;
-  font: 600 11px var(--font-serif), serif;
-  box-shadow: inset 0 0 0 3px #f7eee5;
+  font: 600 13px var(--font-sans), sans-serif;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.3);
 }
 .auth-menu { position: relative; }
 .auth-panel {
@@ -193,7 +194,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   z-index: 40;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255, 251, 244, 0.96);
+  background: #0a1a24;
   box-shadow: var(--shadow);
   padding: 12px;
 }
@@ -202,28 +203,28 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   gap: 10px;
   align-items: center;
   margin-bottom: 10px;
-  color: #6d568f;
+  color: #97a4f7;
 }
-.auth-user strong { display: block; color: var(--ink); font-size: 13px; }
-.auth-user small { display: block; font-size: 11px; opacity: 0.75; }
+.auth-user strong { display: block; color: var(--ink); font-size: 15px; }
+.auth-user small { display: block; font-size: 13px; opacity: 0.75; }
 .auth-logout,
 .auth-admin {
   width: 100%;
   min-height: 36px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(255,255,255,.5);
+  background: rgba(7, 12, 16, 0.5);
   display: flex;
   gap: 8px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
 }
 .auth-admin {
   margin-bottom: 8px;
-  background: rgba(111, 137, 192, 0.12);
-  color: #5f78ad;
+  background: rgba(71, 88, 194, 0.12);
+  color: #97a4f7;
 }
 .auth-tabs {
   display: grid;
@@ -237,11 +238,11 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
 }
 .auth-tabs button.active {
-  background: rgba(111, 137, 192, 0.14);
-  color: #6e88bd;
+  background: rgba(71, 88, 194, 0.14);
+  color: #97a4f7;
 }
 .auth-form {
   display: flex;
@@ -252,7 +253,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .auth-form input {
@@ -260,29 +261,29 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0 10px;
-  background: rgba(255,255,255,.7);
+  background: rgba(7, 12, 16, 0.7);
   color: var(--ink);
-  font-size: 12px;
+  font-size: 14px;
 }
 .auth-form > button {
   min-height: 36px;
   margin-top: 4px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(110deg, #ed8a72, #e87868);
-  color: #fff;
+  background: linear-gradient(110deg, #0c9f98, #0c9f98);
+  color: #ffffff;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
 }
 .auth-form > button:disabled { opacity: 0.55; cursor: not-allowed; }
-.auth-error { margin: 0; color: #b44; font-size: 11px; }
+.auth-error { margin: 0; color: #f2766d; font-size: 13px; }
 
 .notes-panel {
   width: min(520px, 92vw);
   max-height: min(78vh, 640px);
   overflow: auto;
   border-radius: 22px;
-  background: #fffaf3;
+  background: #090f14;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
   padding: 22px 20px 18px;
@@ -293,12 +294,12 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   gap: 10px;
   align-items: flex-start;
   margin-bottom: 14px;
-  color: #6d568f;
+  color: #97a4f7;
 }
 .notes-header em {
   display: block;
   text-transform: uppercase;
-  font-size: 10px;
+  font-size: 12px;
 }
 .notes-header h2 {
   margin: 2px 0 0;
@@ -308,7 +309,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
 .notes-empty {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.45;
 }
 .notes-list {
@@ -326,18 +327,18 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255,255,255,.55);
+  background: rgba(7, 12, 16, 0.55);
 }
 .notes-item small {
   display: block;
   margin-bottom: 4px;
-  color: #86663c;
-  font-size: 10px;
+  color: #e0be7b;
+  font-size: 12px;
 }
 .notes-item p {
   margin: 0;
   white-space: pre-wrap;
-  font-size: 13px;
+  font-size: 15px;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -348,7 +349,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   border: 1px solid var(--line);
   border-radius: 8px;
   background: transparent;
-  color: #b44;
+  color: #f2766d;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -370,7 +371,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   border: 1px solid var(--line);
   border-radius: 26px;
   background: var(--paper);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.75);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.225);
 }
 
 .organ-library { padding: 16px 14px 14px; display: flex; flex-direction: column; min-height: 0; }
@@ -378,10 +379,10 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
 .panel-heading > span, .info-kicker, .info-panel h2 {
   text-transform: uppercase;
   letter-spacing: .13em;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
 }
-.panel-heading button { border: 1px solid var(--line); background: rgba(255,255,255,.3); width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; cursor: pointer; }
+.panel-heading button { border: 1px solid var(--line); background: rgba(255, 255, 255, 0.165); width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; cursor: pointer; }
 .panel-heading .mobile-close { display: none; }
 .organ-list { display: flex; flex-direction: column; gap: 4px; min-height: 0; overflow: auto; scrollbar-width: none; }
 .organ-item {
@@ -398,7 +399,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   background: transparent;
   cursor: pointer;
 }
-.organ-item.active { background: rgba(253,234,226,.72); border-color: color-mix(in srgb, var(--item-accent), transparent 55%); box-shadow: 0 8px 20px rgba(195,91,70,.07); }
+.organ-item.active { background: rgba(11, 20, 25, 0.72); border-color: color-mix(in srgb, var(--item-accent), transparent 55%); box-shadow: 0 8px 20px rgba(38, 217, 217, 0.112); }
 .organ-glyph {
   width: 47px;
   height: 47px;
@@ -406,26 +407,26 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: radial-gradient(circle at 35% 28%, #fff, color-mix(in srgb, var(--item-accent), white 84%));
-  box-shadow: inset 0 0 0 1px rgba(121,86,67,.07);
+  background: radial-gradient(circle at 35% 28%, #2b5f6c, color-mix(in srgb, var(--item-accent), #07141c 60%));
+  box-shadow: inset 0 0 0 1px rgba(38, 217, 217, 0.112);
 }
-.organ-glyph img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; transform: scale(1.14); }
+.organ-glyph img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; transform: scale(1.14); }
 .organ-item b { display: block; font: 500 17px/1.1 var(--font-serif), serif; }
-.organ-item small { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; }
-.organ-item .favorite { color: #ef8d7d; }
+.organ-item small { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+.organ-item .favorite { color: #51d6d2; }
 /* `:not(.organ-card-image)` keeps the clickable artwork out of the footer
    button styling — both are direct children of the card. */
 .view-all, .learning-cards article > button:not(.organ-card-image) {
   min-height: 36px;
   border: 1px solid var(--line);
   border-radius: 9px;
-  background: rgba(255,255,255,.24);
+  background: rgba(255, 255, 255, 0.132);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 13px;
   cursor: pointer;
-  font: 500 12px var(--font-serif), serif;
+  font: 500 14px var(--font-sans), sans-serif;
 }
 .organ-library .view-all { margin-top: 9px; }
 .organ-library blockquote { display: none; }
@@ -435,7 +436,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   overflow: hidden;
   min-width: 0;
   background:
-    radial-gradient(circle at 55% 45%, rgba(255,255,255,.92), rgba(255,250,242,.72) 45%, rgba(246,236,224,.7)),
+    radial-gradient(circle at 55% 45%, rgba(7, 12, 16, 0.92), rgba(9, 16, 20, 0.72) 45%, rgba(13, 22, 28, 0.7)),
     var(--paper);
 }
 .viewer-shell:after {
@@ -443,7 +444,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  box-shadow: inset 0 0 90px rgba(124,82,51,.04);
+  box-shadow: inset 0 0 90px rgba(82, 101, 224, 0.06);
 }
 .viewer-glow { position: absolute; width: 420px; height: 420px; left: 50%; top: 47%; transform: translate(-50%,-50%); border-radius: 50%; background: color-mix(in srgb, var(--organ-accent), transparent 94%); filter: blur(72px); opacity: .55; }
 .three-mount { position: absolute; inset: 0; }
@@ -462,12 +463,12 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   gap: 2px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(253,250,244,.82);
+  background: rgba(9, 16, 20, 0.82);
   backdrop-filter: blur(18px);
-  box-shadow: 0 12px 30px rgba(75,54,40,.08);
+  box-shadow: 0 12px 30px rgba(0, 3, 6, 0.24);
 }
-.tool-button { height: 60px; border: 0; border-radius: 12px; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; font: 500 9px/1 var(--font-serif), serif; }
-.tool-button.active { color: var(--coral); background: rgba(238,124,106,.08); }
+.tool-button { height: 60px; border: 0; border-radius: 12px; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; cursor: pointer; font: 500 12px/1 var(--font-sans), sans-serif; }
+.tool-button.active { color: var(--coral); background: rgba(23, 144, 151, 0.08); }
 .tool-button:nth-last-child(1) { border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
 
 .tip-note {
@@ -480,11 +481,11 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   padding: 14px 17px;
   transform: rotate(-4deg);
   background: #fff2c9;
-  box-shadow: 0 7px 13px rgba(93,69,43,.13);
-  color: #534a43;
+  box-shadow: 0 7px 13px rgba(0, 3, 6, 0.39);
+  color: #3b2f17;
 }
-.tip-note span { display: flex; align-items: center; gap: 4px; color: var(--lavender); font: italic 12px "Comic Sans MS", cursive; }
-.tip-note p { margin: 8px 0 0; font: 500 14px/1.55 var(--font-serif), serif; }
+.tip-note span { display: flex; align-items: center; gap: 4px; color: #5a4fa8; font: italic 14px "Comic Sans MS", cursive; }
+.tip-note p { margin: 8px 0 0; font: 500 14px/1.55 var(--font-sans), sans-serif; }
 
 /* Anchor point only — the viewer writes the transform each frame so tracking a
    spinning model costs no React renders. The dots themselves live in the canvas. */
@@ -502,11 +503,11 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   top: -30px;
   width: 168px;
   padding: 10px 26px 11px 12px;
-  border: 1px solid rgba(116,89,67,.14);
+  border: 1px solid rgba(151, 205, 216, 0.14);
   border-radius: 13px;
-  background: rgba(255,252,247,.92);
+  background: rgba(8, 14, 18, 0.92);
   backdrop-filter: blur(10px);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hotspot-color), transparent 78%), 0 12px 28px rgba(83,59,42,.12);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--hotspot-color), transparent 78%), 0 12px 28px rgba(0, 3, 6, 0.36);
   animation: callout-in .26s cubic-bezier(.2,.85,.3,1);
   transition: opacity .2s ease;
 }
@@ -524,11 +525,11 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
 }
 .hotspot-callout[data-side="right"] .callout-body:before { right: 100%; }
 .hotspot-callout[data-side="left"] .callout-body:before { left: 100%; }
-.callout-body b { display: block; padding-left: 13px; font: 500 13px var(--font-serif), serif; }
+.callout-body b { display: block; padding-left: 13px; font: 500 15px var(--font-sans), sans-serif; }
 .callout-body b:before { content: ""; position: absolute; left: 12px; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: var(--hotspot-color); }
-.callout-body small { display: block; margin-top: 3px; padding-left: 13px; color: var(--muted); font-size: 10px; line-height: 1.35; }
+.callout-body small { display: block; margin-top: 3px; padding-left: 13px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .callout-close { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
-.callout-close:hover { background: rgba(116,89,67,.09); }
+.callout-close:hover { background: rgba(38, 58, 71, 0.09); }
 @keyframes callout-in { from { opacity: 0; transform: translateX(-6px) scale(.96); } }
 
 .hotspot-index { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -544,58 +545,58 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   border: 1px solid var(--line);
   border-radius: 13px;
   padding: 8px 10px 8px 12px;
-  background: rgba(255,252,247,.88);
-  box-shadow: 0 5px 14px rgba(65,45,32,.08);
+  background: rgba(8, 14, 18, 0.88);
+  box-shadow: 0 5px 14px rgba(0, 3, 6, 0.24);
   cursor: pointer;
-  font: 500 10px var(--font-serif), serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
-.switch { width: 29px; height: 17px; padding: 2px; border-radius: 99px; background: #c8c2bb; }
-.switch i { display: block; width: 13px; height: 13px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,.17); }
-.switch.on { background: #70a9cb; }
+.switch { width: 29px; height: 17px; padding: 2px; border-radius: 99px; background: #182b36; }
+.switch i { display: block; width: 13px; height: 13px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(0, 3, 6, 0.51); }
+.switch.on { background: #4758c2; }
 .switch.on i { margin-left: 12px; }
-.view-caption { position: absolute; left: 98px; bottom: 17px; display: flex; flex-direction: column; gap: 2px; color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .1em; }
-.view-caption strong { color: var(--ink); font: 500 13px var(--font-serif), serif; text-transform: none; letter-spacing: 0; }
+.view-caption { position: absolute; left: 98px; bottom: 17px; display: flex; flex-direction: column; gap: 2px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+.view-caption strong { color: var(--ink); font: 500 15px var(--font-sans), sans-serif; text-transform: none; letter-spacing: 0; }
 
-.model-loader { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 8px; background: rgba(251,246,238,.45); backdrop-filter: blur(4px); }
+.model-loader { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 8px; background: rgba(10, 18, 22, 0.45); backdrop-filter: blur(4px); }
 .model-loader strong { font: 500 18px var(--font-serif), serif; }
-.model-loader span { color: var(--muted); font-size: 10px; }
+.model-loader span { color: var(--muted); font-size: 12px; }
 .loader-orbit { width: 48px; height: 48px; border: 1px dashed var(--coral); border-radius: 50%; display: grid; place-items: center; color: var(--coral); animation: orbit 2.4s linear infinite; }
 @keyframes orbit { to { transform: rotate(360deg); } }
 
 .info-panel { padding: 21px 20px 17px; overflow: auto; scrollbar-width: none; }
-.info-kicker { display: flex; align-items: center; gap: 7px; color: #795c55; }
-.info-kicker svg { color: #ee8a7a; }
+.info-kicker { display: flex; align-items: center; gap: 7px; color: #a4bec5; }
+.info-kicker svg { color: #51d6d2; }
 .info-title-row { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 15px; }
 .info-title-row h1 { margin: 0; font: 500 44px/.95 var(--font-serif), serif; letter-spacing: -.02em; }
-.info-title-row em { display: block; margin-top: 8px; font-size: 13px; }
-.specimen-stamp { width: 86px; height: 86px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: radial-gradient(circle, #fff 25%, rgba(237,142,120,.12)); }
-.specimen-stamp img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; animation: card-art-in .45s cubic-bezier(.2,.8,.3,1); }
-.description { margin: 22px 0 16px; font: 500 15px/1.42 var(--font-serif), serif; }
+.info-title-row em { display: block; margin-top: 8px; font-size: 15px; }
+.specimen-stamp { width: 86px; height: 86px; display: grid; place-items: center; border-radius: 50%; overflow: hidden; background: radial-gradient(circle, #070c10 25%, rgba(23, 144, 151, 0.12)); }
+.specimen-stamp img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; animation: card-art-in .45s cubic-bezier(.2,.8,.3,1); }
+.description { margin: 22px 0 16px; font: 500 15px/1.42 var(--font-sans), sans-serif; }
 .rule { height: 1px; background: var(--line); }
 .info-panel h2 { margin: 17px 0 10px; font-style: italic; font-weight: 500; }
 .key-facts { margin: 0; display: flex; flex-direction: column; gap: 11px; }
 .key-facts > div { display: grid; grid-template-columns: 105px 1fr; gap: 8px; align-items: baseline; }
-.key-facts dt { display: flex; gap: 8px; font: 500 13px var(--font-serif), serif; }
+.key-facts dt { display: flex; gap: 8px; font: 500 15px var(--font-sans), sans-serif; }
 .key-facts dt span { color: var(--coral); width: 16px; }
-.key-facts dd { margin: 0; color: var(--muted); font: 500 12px/1.35 var(--font-serif), serif; }
+.key-facts dd { margin: 0; color: var(--muted); font: 500 14px/1.35 var(--font-sans), sans-serif; }
 .medical-note, .fun-note { margin-top: 15px; display: flex; gap: 9px; padding: 10px; border-radius: 12px; }
-.medical-note { background: rgba(142,109,197,.065); color: #6d568f; }
-.fun-note { background: rgba(198,154,94,.09); color: #86663c; }
-.medical-note p, .fun-note p { margin: 0; font: 500 11px/1.35 var(--font-serif), serif; }
+.medical-note { background: rgba(71, 88, 194, 0.065); color: #97a4f7; }
+.fun-note { background: rgba(107, 85, 46, 0.09); color: #e0be7b; }
+.medical-note p, .fun-note p { margin: 0; font: 500 13px/1.35 var(--font-sans), sans-serif; }
 .medical-note b, .fun-note b { display: block; margin-bottom: 2px; color: var(--ink); }
 .medical-note svg, .fun-note svg { flex: none; }
-.lesson-button { width: 100%; min-height: 42px; margin-top: 14px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; border: 0; border-radius: 10px; background: linear-gradient(110deg, #ed8a72, #e87868); color: white; cursor: pointer; box-shadow: 0 9px 20px rgba(208,90,70,.16); font-size: 11px; }
+.lesson-button { width: 100%; min-height: 42px; margin-top: 14px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; border: 0; border-radius: 10px; background: linear-gradient(110deg, #0c9f98, #0c9f98); color: white; cursor: pointer; box-shadow: 0 9px 20px rgba(38, 217, 217, 0.256); font-size: 13px; }
 .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
-.action-grid button { min-height: 36px; border: 1px solid #c9b3df; border-radius: 9px; background: rgba(255,255,255,.18); display: flex; gap: 8px; align-items: center; justify-content: center; color: #8062b6; cursor: pointer; font-size: 10px; }
-.action-grid button:nth-child(2) { border-color: #bdcfaa; color: #789067; }
-.action-grid button:last-child { grid-column: 1/-1; border-color: #b9c6e3; color: #6e88bd; }
-.action-grid button.active { background: rgba(111,137,192,.1); box-shadow: inset 0 0 0 1px #8ca2d0; }
+.action-grid button { min-height: 36px; border: 1px solid #97cdd8; border-radius: 9px; background: rgba(255, 255, 255, 0.099); display: flex; gap: 8px; align-items: center; justify-content: center; color: #97a4f7; cursor: pointer; font-size: 12px; }
+.action-grid button:nth-child(2) { border-color: #97cdd8; color: #96b4bc; }
+.action-grid button:last-child { grid-column: 1/-1; border-color: #97cdd8; color: #97a4f7; }
+.action-grid button.active { background: rgba(71, 88, 194, 0.1); box-shadow: inset 0 0 0 1px #5265e0; }
 
 .chat-panel {
   margin-top: 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255, 251, 244, 0.72);
+  background: rgba(9, 15, 19, 0.72);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -608,10 +609,10 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   gap: 8px;
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);
-  color: #6d568f;
+  color: #97a4f7;
 }
-.chat-header strong { display: block; font-size: 12px; color: var(--ink); }
-.chat-header small { display: block; font-size: 10px; opacity: 0.75; }
+.chat-header strong { display: block; font-size: 14px; color: var(--ink); }
+.chat-header small { display: block; font-size: 12px; opacity: 0.75; }
 .chat-header > div { flex: 1; }
 .chat-messages {
   flex: 1;
@@ -625,7 +626,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   max-width: 92%;
   padding: 8px 10px;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
   white-space: pre-wrap;
 }
@@ -635,49 +636,49 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  border: 1px solid rgba(255,255,255,.35);
+  border: 1px solid rgba(255, 255, 255, 0.21);
   border-radius: 999px;
-  background: rgba(255,255,255,.18);
+  background: rgba(255, 255, 255, 0.099);
   color: inherit;
-  font-size: 10px;
+  font-size: 12px;
   padding: 4px 8px;
   cursor: pointer;
 }
 .chat-bubble.assistant .note-it,
 .chat-bubble.user .note-it {
-  border-color: rgba(110, 136, 189, 0.35);
-  color: #6e88bd;
-  background: rgba(255,255,255,.55);
+  border-color: rgba(151, 164, 247, 0.35);
+  color: #97a4f7;
+  background: rgba(7, 12, 16, 0.55);
 }
 .chat-bubble.user .note-it {
-  border-color: rgba(255,255,255,.45);
-  color: #fff;
-  background: rgba(255,255,255,.16);
+  border-color: rgba(255, 255, 255, 0.27);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.088);
 }
 .note-it.saved {
   opacity: 0.8;
 }
 .chat-bubble.user {
   align-self: flex-end;
-  background: linear-gradient(110deg, #ed8a72, #e87868);
-  color: #fff;
+  background: linear-gradient(110deg, #0c9f98, #0c9f98);
+  color: #ffffff;
 }
 .chat-bubble.assistant {
   align-self: flex-start;
-  background: rgba(111, 137, 192, 0.12);
+  background: rgba(71, 88, 194, 0.12);
   color: var(--ink);
 }
 .chat-sources {
   margin-top: 8px;
   padding-top: 7px;
-  border-top: 1px solid rgba(110, 136, 189, 0.18);
+  border-top: 1px solid rgba(151, 164, 247, 0.18);
 }
 .chat-sources-label {
   display: inline-block;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #6e88bd;
+  color: #97a4f7;
   margin-bottom: 4px;
 }
 .chat-sources ul {
@@ -695,25 +696,25 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
 }
 .chat-sources a,
 .chat-sources span {
-  font-size: 11px;
-  color: #4f6799;
+  font-size: 13px;
+  color: #97a4f7;
   text-decoration: none;
 }
 .chat-sources a:hover {
   text-decoration: underline;
 }
 .chat-sources small {
-  font-size: 9px;
-  color: #8a97b0;
+  font-size: 12px;
+  color: #80a4ae;
 }
 .chat-bubble.system {
   align-self: stretch;
-  background: rgba(198, 154, 94, 0.12);
-  color: #86663c;
-  font-size: 11px;
+  background: rgba(107, 85, 46, 0.12);
+  color: #e0be7b;
+  font-size: 13px;
 }
-.chat-typing { font-size: 11px; color: #8062b6; }
-.chat-error { margin: 0; padding: 0 12px 8px; color: #b44; font-size: 11px; }
+.chat-typing { font-size: 13px; color: #97a4f7; }
+.chat-error { margin: 0; padding: 0 12px 8px; color: #f2766d; font-size: 13px; }
 .chat-form {
   display: flex;
   gap: 8px;
@@ -726,21 +727,21 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0 12px;
-  background: rgba(255, 255, 255, 0.55);
-  font-size: 12px;
+  background: rgba(7, 12, 16, 0.55);
+  font-size: 14px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .chat-form input.is-listening {
-  border-color: #ed8a72;
-  box-shadow: 0 0 0 2px rgba(237, 138, 114, 0.22);
+  border-color: #51d6d2;
+  box-shadow: 0 0 0 2px rgba(38, 217, 217, 0.352);
 }
 .chat-form button {
   width: 36px;
   height: 36px;
   border: 0;
   border-radius: 10px;
-  background: #6e88bd;
-  color: #fff;
+  background: #4758c2;
+  color: #ffffff;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -755,29 +756,29 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   transform: translateY(-1px);
 }
 .chat-form .chat-mic-btn {
-  background: rgba(110, 136, 189, 0.12);
-  color: #556c9a;
-  border: 1px solid rgba(110, 136, 189, 0.25);
+  background: rgba(71, 88, 194, 0.12);
+  color: #97a4f7;
+  border: 1px solid rgba(151, 164, 247, 0.25);
 }
 .chat-form .chat-mic-btn:not(:disabled):hover {
-  background: rgba(110, 136, 189, 0.22);
-  color: #384e78;
+  background: rgba(71, 88, 194, 0.22);
+  color: #97a4f7;
 }
 .chat-form .chat-mic-btn.listening {
-  background: linear-gradient(110deg, #ed8a72, #e87868);
+  background: linear-gradient(110deg, #0c9f98, #0c9f98);
   color: #ffffff;
   border-color: transparent;
   animation: mic-pulse 1.35s infinite ease-in-out;
 }
 @keyframes mic-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(237, 138, 114, 0.6);
+    box-shadow: 0 0 0 0 rgba(38, 217, 217, 0.96);
   }
   70% {
-    box-shadow: 0 0 0 8px rgba(237, 138, 114, 0);
+    box-shadow: 0 0 0 8px rgba(38, 217, 217, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(237, 138, 114, 0);
+    box-shadow: 0 0 0 0 rgba(38, 217, 217, 0);
   }
 }
 .chat-lock-body {
@@ -786,7 +787,7 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   flex-direction: column;
   gap: 12px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.4;
 }
 .chat-lock-body p { margin: 0; }
@@ -794,10 +795,10 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   min-height: 36px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(110deg, #ed8a72, #e87868);
-  color: #fff;
+  background: linear-gradient(110deg, #0c9f98, #0c9f98);
+  color: #ffffff;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .learning-cards {
@@ -815,15 +816,15 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   grid-template-columns: 1.05fr repeat(5, 1fr);
   gap: 16px;
 }
-.learning-cards article { min-height: 212px; min-width: 0; border: 1px solid var(--line); border-radius: 23px; background: rgba(255,251,244,.68); box-shadow: var(--shadow); padding: 13px 14px 12px; display: flex; flex-direction: column; overflow: hidden; }
+.learning-cards article { min-height: 212px; min-width: 0; border: 1px solid var(--line); border-radius: 23px; background: rgba(9, 15, 19, 0.68); box-shadow: var(--shadow); padding: 13px 14px 12px; display: flex; flex-direction: column; overflow: hidden; }
 .learning-cards article > header { display: flex; align-items: flex-start; justify-content: space-between; min-height: 38px; flex: none; }
-.learning-cards em { display: block; text-transform: uppercase; font-size: 10px; }
-.learning-cards h3 { margin: 3px 0 0; font: 500 13px/1.2 var(--font-serif), serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.learning-cards em { display: block; text-transform: uppercase; font-size: 12px; }
+.learning-cards h3 { margin: 3px 0 0; font: 500 15px/1.2 var(--font-sans), sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .learning-cards article > button:not(.organ-card-image) { margin-top: auto; width: 100%; min-height: 30px; }
-.curiosity-card { justify-content: center; padding-left: 28px !important; background: linear-gradient(145deg, rgba(255,247,234,.7), rgba(247,231,210,.86)) !important; }
+.curiosity-card { justify-content: center; padding-left: 28px !important; background: linear-gradient(145deg, rgba(10, 18, 22, 0.7), rgba(15, 25, 32, 0.86)) !important; }
 .curiosity-card span { color: #c8a0b8; font-size: 28px; }
-.curiosity-card p { margin: 5px 0 10px; font: 500 16px/1.4 var(--font-serif), serif; }
-.curiosity-card em { text-transform: none; font-size: 13px; }
+.curiosity-card p { margin: 5px 0 10px; font: 500 16px/1.4 var(--font-sans), sans-serif; }
+.curiosity-card em { text-transform: none; font-size: 15px; }
 /* The artwork is square, so a square box spanning the full card width shows it
    whole and as large as the column allows — never cropped, never stretched.
    The cap keeps the cards sane when a breakpoint makes the columns very wide. */
@@ -834,8 +835,8 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: radial-gradient(circle at 40% 32%, #fff, color-mix(in srgb, var(--art-accent), white 84%));
-  color: color-mix(in srgb, var(--art-accent), #5f4034 26%);
+  background: radial-gradient(circle at 40% 32%, #2b5f6c, color-mix(in srgb, var(--art-accent), #07141c 58%));
+  color: color-mix(in srgb, var(--art-accent), white 55%);
   font-family: var(--font-serif), serif;
   font-size: 34px;
   line-height: 1;
@@ -850,54 +851,54 @@ button:focus-visible, input:focus-visible, canvas:focus-visible {
    card's full width — up to --art-max, which stops wide columns from making
    the cards enormous. `contain` means nothing is ever cut. */
 .organ-card-image { position: relative; overflow: hidden; isolation: isolate; flex: none; width: min(100%, var(--art-max)); max-width: 100%; aspect-ratio: 1; margin: var(--card-gap-top) auto var(--card-gap-bottom); }
-.organ-card-image img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; mix-blend-mode: multiply; animation: card-art-in .52s cubic-bezier(.2,.8,.3,1); }
+.organ-card-image img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; mix-blend-mode: normal; animation: card-art-in .52s cubic-bezier(.2,.8,.3,1); }
 @keyframes card-art-in { from { opacity: 0; transform: scale(.96) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 /* The tissue swatch is a circular crop by design, so it keeps filling its mask
    and stays square to avoid becoming an ellipse. */
-.microscope-visual { width: min(var(--art-max), 100%); max-height: none; border-radius: 50%; box-shadow: inset 0 0 0 5px rgba(255,255,255,.38), 0 6px 18px rgba(121,72,73,.08); }
+.microscope-visual { width: min(var(--art-max), 100%); max-height: none; border-radius: 50%; box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.114), 0 6px 18px rgba(0, 3, 6, 0.24); }
 .microscope-visual img { border-radius: 50%; object-fit: cover; }
 .comparison-visual { border-radius: 12px; }
 /* No footer button on this card, so the artwork centres in the leftover space. */
 /* Reset for the two artwork boxes that are themselves buttons. */
 button.organ-card-image { border: 0; padding: 0; background: transparent; cursor: pointer; font: inherit; }
-button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offset: 2px; }
+button.organ-card-image:focus-visible { outline: 2px solid #97a4f7; outline-offset: 2px; }
 .function-visual { position: relative; display: grid; place-items: center; cursor: pointer; }
 /* Centred grid items are not stretched, so `height: 100%` would resolve against
    an indefinite row and overflow the card. Pin the artwork to the box instead. */
 .function-visual > img, .function-visual > .art-fallback { position: absolute; inset: 0; }
-.function-pulse { position: absolute; width: 84px; height: 84px; border: 1px solid rgba(235,124,107,.32); border-radius: 50%; animation: organ-pulse 2.2s ease-out infinite; pointer-events: none; }
+.function-pulse { position: absolute; width: 84px; height: 84px; border: 1px solid rgba(81, 214, 210, 0.32); border-radius: 50%; animation: organ-pulse 2.2s ease-out infinite; pointer-events: none; }
 @keyframes organ-pulse { 0% { opacity: .7; transform: scale(.62); } 80%,100% { opacity: 0; transform: scale(1.35); } }
-.play-badge { position: absolute; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; background: rgba(255,255,255,.7); color: #b4a99f; display: grid; place-items: center; box-shadow: 0 3px 12px rgba(0,0,0,.1); pointer-events: none; }
+.play-badge { position: absolute; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.48); border-radius: 50%; background: rgba(7, 12, 16, 0.7); color: #b4a99f; display: grid; place-items: center; box-shadow: 0 3px 12px rgba(0, 3, 6, 0.3); pointer-events: none; }
 /* Same top and bottom gap as an artwork card, so the footer buttons line up. */
-.learning-cards ul { list-style: none; padding: 0; margin: var(--card-gap-top) 0 var(--card-gap-bottom); flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 9px; font: 500 11px var(--font-serif), serif; }
-.learning-cards li:before { content: "♥"; color: #e9968b; margin-right: 7px; }
+.learning-cards ul { list-style: none; padding: 0; margin: var(--card-gap-top) 0 var(--card-gap-bottom); flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 9px; font: 500 13px var(--font-sans), sans-serif; }
+.learning-cards li:before { content: "♥"; color: #51d6d2; margin-right: 7px; }
 /* Sits directly under the header like every other card, rather than being
    pushed down by an auto top margin. */
 .system-visual { overflow: hidden; border-radius: 12px; }
 
-.compare-strip { position: fixed; z-index: 20; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(760px, calc(100% - 28px)); padding: 13px 16px; display: grid; grid-template-columns: 1fr auto 1fr 1.5fr auto; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,251,245,.94); backdrop-filter: blur(18px); box-shadow: 0 22px 60px rgba(64,43,29,.2); }
+.compare-strip { position: fixed; z-index: 20; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(760px, calc(100% - 28px)); padding: 13px 16px; display: grid; grid-template-columns: 1fr auto 1fr 1.5fr auto; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 18px; background: rgba(9, 15, 19, 0.94); backdrop-filter: blur(18px); box-shadow: 0 22px 60px rgba(0, 3, 6, 0.6); }
 .compare-strip > div { display: flex; flex-direction: column; }
 .compare-strip .compare-organ { position: relative; padding-left: 45px; min-height: 38px; justify-content: center; }
-.compare-organ > img { position: absolute; left: 0; top: 50%; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; transform: translateY(-50%); mix-blend-mode: multiply; }
-.compare-strip span { color: var(--lavender); font-size: 9px; text-transform: uppercase; letter-spacing: .12em; }
+.compare-organ > img { position: absolute; left: 0; top: 50%; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; transform: translateY(-50%); mix-blend-mode: normal; }
+.compare-strip span { color: var(--lavender); font-size: 12px; text-transform: uppercase; letter-spacing: .12em; }
 .compare-strip strong { font: 500 20px var(--font-serif), serif; }
-.compare-strip small { color: var(--muted); font-size: 9px; }
+.compare-strip small { color: var(--muted); font-size: 12px; }
 .compare-strip dl { margin: 0; display: flex; gap: 16px; }
 .compare-strip dl div { max-width: 130px; }
-.compare-strip dt { color: var(--muted); font-size: 8px; text-transform: uppercase; }
-.compare-strip dd { margin: 3px 0 0; font: 500 10px/1.2 var(--font-serif), serif; }
+.compare-strip dt { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+.compare-strip dd { margin: 3px 0 0; font: 500 12px/1.2 var(--font-sans), sans-serif; }
 .compare-strip > button { border: 0; background: transparent; cursor: pointer; }
 
-.modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(52,39,30,.24); backdrop-filter: blur(8px); }
-.learning-modal { width: min(460px, 100%); max-height: min(92vh, 900px); overflow: auto; scrollbar-width: none; position: relative; padding: 32px; border: 1px solid var(--line); border-radius: 26px; background: #fffaf2; box-shadow: 0 30px 90px rgba(63,42,28,.24); text-align: center; animation: modal-in .35s cubic-bezier(.2,.85,.3,1); }
+.modal-backdrop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(17, 26, 32, 0.24); backdrop-filter: blur(8px); }
+.learning-modal { width: min(460px, 100%); max-height: min(92vh, 900px); overflow: auto; scrollbar-width: none; position: relative; padding: 32px; border: 1px solid var(--line); border-radius: 26px; background: #091014; box-shadow: 0 30px 90px rgba(0, 3, 6, 0.65); text-align: center; animation: modal-in .35s cubic-bezier(.2,.85,.3,1); }
 .learning-modal.wide { width: min(540px, 100%); }
 @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 .modal-close { position: absolute; top: 13px; right: 13px; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; }
-.modal-icon { width: 56px; height: 56px; display: grid; place-items: center; margin: 0 auto 12px; border-radius: 50%; background: rgba(237,126,105,.1); color: var(--coral); font: 500 26px var(--font-serif), serif; }
+.modal-icon { width: 56px; height: 56px; display: grid; place-items: center; margin: 0 auto 12px; border-radius: 50%; background: rgba(23, 144, 151, 0.1); color: var(--coral); font: 500 26px var(--font-serif), serif; }
 .learning-modal h2 { margin: 6px 0 12px; font: 500 34px var(--font-serif), serif; }
-.learning-modal > p, .quiz-options p { color: #6e655f; font: 500 15px/1.5 var(--font-serif), serif; }
-.modal-demo { width: 135px; height: 135px; margin: 18px auto 8px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle, #fff, #f5ded6); }
-.modal-demo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.learning-modal > p, .quiz-options p { color: #a4bec5; font: 500 15px/1.5 var(--font-sans), sans-serif; }
+.modal-demo { width: 135px; height: 135px; margin: 18px auto 8px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: radial-gradient(circle, #070c10, #0e1920); }
+.modal-demo img { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
 .modal-demo.moving img { animation: heartbeat 1.1s ease-in-out infinite; }
 
 .animation-modal {
@@ -906,15 +907,15 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 10px;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: #fffaf2;
-  box-shadow: 0 30px 90px rgba(63, 42, 28, 0.28);
+  background: #091014;
+  box-shadow: 0 30px 90px rgba(0, 3, 6, 0.65);
   animation: modal-in 0.35s cubic-bezier(0.2, 0.85, 0.3, 1);
 }
 .animation-modal .modal-close {
   top: 16px;
   right: 16px;
   z-index: 3;
-  background: rgba(255, 250, 242, 0.92);
+  background: rgba(9, 16, 20, 0.92);
 }
 .animation-modal-frame {
   position: relative;
@@ -927,7 +928,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   object-fit: contain;
   border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--item-accent, var(--coral)) 28%, var(--line));
-  background: #1a1614;
+  background: #0a0e12;
 }
 .animation-unmute {
   position: absolute;
@@ -941,27 +942,27 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 250, 242, 0.94);
+  background: rgba(9, 16, 20, 0.94);
   color: var(--ink);
   cursor: pointer;
   box-shadow: var(--shadow);
-  font: 500 12px var(--font-sans), sans-serif;
+  font: 500 14px var(--font-sans), sans-serif;
 }
 .animation-modal-caption {
   margin: 10px 4px 2px;
   text-align: center;
   color: var(--muted);
-  font: 500 13px/1.35 var(--font-serif), serif;
+  font: 500 15px/1.35 var(--font-sans), sans-serif;
 }
 @keyframes heartbeat { 0%,100%{transform:scale(1)} 15%{transform:scale(1.13)} 28%{transform:scale(1)} 40%{transform:scale(1.08)} }
 /* The full-figure view: square like the source art, contained so the body
    diagram is never cropped. */
-.modal-figure { margin: 18px 0 4px; aspect-ratio: 1; max-height: 46vh; display: grid; place-items: center; overflow: hidden; border-radius: 20px; background: radial-gradient(circle at 50% 42%, #fff, #f8ecdf); }
-.modal-figure img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.modal-figure { margin: 18px 0 4px; aspect-ratio: 1; max-height: 46vh; display: grid; place-items: center; overflow: hidden; border-radius: 20px; background: radial-gradient(circle at 50% 42%, #070c10, #0d161c); }
+.modal-figure img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: normal; }
 .modal-figure .art-fallback { font-size: 64px; }
 .modal-facts { margin: 14px 0 4px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: left; }
-.modal-facts dt { color: var(--muted); font-size: 9px; text-transform: uppercase; letter-spacing: .1em; }
-.modal-facts dd { margin: 4px 0 0; font: 500 12px/1.3 var(--font-serif), serif; }
+.modal-facts dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+.modal-facts dd { margin: 4px 0 0; font: 500 14px/1.3 var(--font-sans), sans-serif; }
 .learning-modal.wide .lesson-button { margin-top: 16px; }
 
 .learning-modal.quiz-shell {
@@ -969,7 +970,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 28px 26px 24px;
   background:
     radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--coral) 12%, transparent), transparent 42%),
-    #fffaf2;
+    #091014;
 }
 
 .quiz-options { display: flex; flex-direction: column; gap: 8px; text-align: left; }
@@ -991,9 +992,9 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255, 252, 247, 0.92);
+  background: rgba(8, 14, 18, 0.92);
   cursor: pointer;
-  font: 500 13px/1.35 var(--font-serif), serif;
+  font: 500 15px/1.35 var(--font-sans), sans-serif;
   text-align: left;
   transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
 }
@@ -1005,8 +1006,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .quiz-options button:focus-visible,
 .quiz-next:focus-visible,
 .quiz-result-actions .lesson-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--item-accent, var(--coral)) 45%, white); outline-offset: 2px; }
-.quiz-options button.correct { border-color: color-mix(in srgb, var(--sage) 55%, var(--line)); background: rgba(118, 157, 116, 0.14); }
-.quiz-options button.wrong { border-color: color-mix(in srgb, var(--coral) 55%, var(--line)); background: rgba(235, 124, 107, 0.12); }
+.quiz-options button.correct { border-color: color-mix(in srgb, var(--sage) 55%, var(--line)); background: rgba(57, 86, 106, 0.14); }
+.quiz-options button.wrong { border-color: color-mix(in srgb, #f2766d 55%, var(--line)); background: rgba(190, 59, 45, 0.12); }
 .quiz-choice-index {
   width: 28px;
   height: 28px;
@@ -1014,9 +1015,9 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: rgba(255, 248, 240, 0.95);
+  background: rgba(9, 16, 20, 0.95);
   color: var(--muted);
-  font: 500 11px var(--font-sans), sans-serif;
+  font: 500 13px var(--font-sans), sans-serif;
 }
 
 .quiz-flow { text-align: left; }
@@ -1030,7 +1031,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 .quiz-intro h3,
 .quiz-results h3 {
@@ -1040,8 +1041,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .quiz-intro > p {
   margin: 0 auto 16px;
   max-width: 36ch;
-  color: #6e655f;
-  font: 500 14px/1.45 var(--font-serif), serif;
+  color: #a4bec5;
+  font: 500 14px/1.45 var(--font-sans), sans-serif;
 }
 .quiz-intro-art {
   width: 132px;
@@ -1053,7 +1054,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   border: 1px solid var(--line);
   background:
     radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--item-accent, var(--coral)) 22%, transparent), transparent 58%),
-    rgba(255, 252, 247, 0.95);
+    rgba(8, 14, 18, 0.95);
   box-shadow: var(--shadow);
   animation: quiz-float 3.6s ease-in-out infinite;
 }
@@ -1079,8 +1080,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 252, 247, 0.92);
-  font: 500 12px/1.35 var(--font-sans), sans-serif;
+  background: rgba(8, 14, 18, 0.92);
+  font: 500 14px/1.35 var(--font-sans), sans-serif;
 }
 .quiz-intro-perks svg { color: var(--coral); flex: none; }
 
@@ -1088,14 +1089,14 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   height: 6px;
   margin: 0 0 14px;
   border-radius: 999px;
-  background: rgba(117, 91, 70, 0.1);
+  background: rgba(39, 59, 73, 0.1);
   overflow: hidden;
 }
 .quiz-track i {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--item-accent, var(--coral)) 70%, #ed8a72), var(--coral));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--item-accent, var(--coral)) 70%, #0c9f98), var(--coral));
   transition: width 0.35s ease;
 }
 
@@ -1106,7 +1107,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   gap: 12px;
   margin: 0 0 14px;
   color: var(--muted);
-  font: 500 11px var(--font-sans), sans-serif;
+  font: 500 13px var(--font-sans), sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -1118,11 +1119,11 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 4px 10px 4px 4px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.95);
+  background: rgba(8, 14, 18, 0.95);
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink);
-  font: 500 12px var(--font-serif), serif;
+  font: 500 14px var(--font-sans), sans-serif;
 }
 
 .quiz-feedback {
@@ -1134,15 +1135,15 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255, 252, 247, 0.9);
+  background: rgba(8, 14, 18, 0.9);
   animation: quiz-pop 0.28s ease;
 }
 .quiz-feedback.ok { border-color: color-mix(in srgb, var(--sage) 45%, var(--line)); }
 .quiz-feedback.no { border-color: color-mix(in srgb, var(--coral) 45%, var(--line)); }
 .quiz-feedback svg { margin-top: 2px; color: var(--coral); }
 .quiz-feedback.ok svg { color: var(--sage); }
-.quiz-feedback p { margin: 0; grid-column: 2; font: 500 12px/1.4 var(--font-serif), serif; }
-.quiz-feedback b { display: block; margin-bottom: 3px; font: 500 13px var(--font-serif), serif; }
+.quiz-feedback p { margin: 0; grid-column: 2; font: 500 14px/1.4 var(--font-sans), sans-serif; }
+.quiz-feedback b { display: block; margin-bottom: 3px; font: 500 15px var(--font-sans), sans-serif; }
 .quiz-next {
   grid-column: 1 / -1;
   margin-top: 4px;
@@ -1154,9 +1155,9 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: rgba(255, 251, 244, 0.95);
+  background: rgba(9, 15, 19, 0.95);
   cursor: pointer;
-  font: 500 12px var(--font-sans), sans-serif;
+  font: 500 14px var(--font-sans), sans-serif;
 }
 .quiz-hint {
   display: inline-flex;
@@ -1164,11 +1165,11 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   gap: 6px;
   margin: 12px 0 0;
   color: var(--muted);
-  font: 500 12px var(--font-sans), sans-serif;
+  font: 500 14px var(--font-sans), sans-serif;
 }
 
-.quiz-score-line { margin: 4px 0 10px; font: 500 16px/1.4 var(--font-serif), serif; }
-.quiz-score-line span { color: var(--muted); font-size: 12px; }
+.quiz-score-line { margin: 4px 0 10px; font: 500 16px/1.4 var(--font-sans), sans-serif; }
+.quiz-score-line span { color: var(--muted); font-size: 14px; }
 .quiz-reward-row {
   display: flex;
   flex-wrap: wrap;
@@ -1183,8 +1184,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 7px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.95);
-  font: 500 12px var(--font-sans), sans-serif;
+  background: rgba(8, 14, 18, 0.95);
+  font: 500 14px var(--font-sans), sans-serif;
 }
 .quiz-stars { display: inline-flex; gap: 2px; color: var(--coral); }
 .quiz-stars.large { justify-content: center; margin: 0 0 12px; gap: 4px; }
@@ -1200,17 +1201,17 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 252, 247, 0.95);
+  background: rgba(8, 14, 18, 0.95);
 }
-.quiz-new-badges b { display: block; font: 500 14px var(--font-serif), serif; }
-.quiz-new-badges span { display: block; margin-top: 2px; color: var(--muted); font: 500 11px var(--font-sans), sans-serif; }
-.quiz-keep-going { color: var(--muted); font: 500 13px/1.4 var(--font-serif), serif; }
+.quiz-new-badges b { display: block; font: 500 14px var(--font-sans), sans-serif; }
+.quiz-new-badges span { display: block; margin-top: 2px; color: var(--muted); font: 500 13px var(--font-sans), sans-serif; }
+.quiz-keep-going { color: var(--muted); font: 500 15px/1.4 var(--font-sans), sans-serif; }
 .quiz-mistakes {
   margin: 0 auto 16px;
   max-width: 430px;
   text-align: left;
 }
-.quiz-mistakes h4 { margin: 0 0 8px; font: 500 15px var(--font-serif), serif; }
+.quiz-mistakes h4 { margin: 0 0 8px; font: 500 15px var(--font-sans), sans-serif; }
 .quiz-mistakes article {
   display: grid;
   gap: 4px;
@@ -1218,10 +1219,10 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 10px 12px;
   border: 1px solid color-mix(in srgb, var(--coral) 35%, var(--line));
   border-radius: 12px;
-  background: rgba(255, 252, 247, 0.95);
-  font: 500 11px/1.35 var(--font-sans), sans-serif;
+  background: rgba(8, 14, 18, 0.95);
+  font: 500 13px/1.35 var(--font-sans), sans-serif;
 }
-.quiz-mistakes article b { font: 500 13px/1.3 var(--font-serif), serif; }
+.quiz-mistakes article b { font: 500 15px/1.3 var(--font-sans), sans-serif; }
 .quiz-mistakes article span:first-of-type { color: var(--coral); }
 .quiz-mistakes article span:nth-of-type(2) { color: var(--sage); }
 .quiz-mistakes article p { margin: 3px 0 0; color: var(--muted); }
@@ -1256,7 +1257,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 0 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 251, 244, 0.9);
+  background: rgba(9, 15, 19, 0.9);
   cursor: pointer;
   color: var(--ink);
   white-space: nowrap;
@@ -1265,7 +1266,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font: 500 12px var(--font-sans), sans-serif;
+  font: 500 14px var(--font-sans), sans-serif;
 }
 .progress-chip svg { color: var(--coral); }
 
@@ -1277,8 +1278,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 0 0 22px;
   border: 1px solid var(--line);
   border-radius: 26px;
-  background: #fffaf2;
-  box-shadow: 0 30px 90px rgba(63, 42, 28, 0.24);
+  background: #091014;
+  box-shadow: 0 30px 90px rgba(0, 3, 6, 0.65);
   text-align: left;
   animation: modal-in 0.35s cubic-bezier(0.2, 0.85, 0.3, 1);
 }
@@ -1289,8 +1290,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   align-items: center;
   padding: 28px 26px 18px;
   background:
-    radial-gradient(circle at 90% 10%, rgba(235, 124, 107, 0.16), transparent 42%),
-    linear-gradient(160deg, #fff8ef, #fffaf2 60%);
+    radial-gradient(circle at 90% 10%, rgba(23, 144, 151, 0.16), transparent 42%),
+    linear-gradient(160deg, #091015, #091014 60%);
   border-bottom: 1px solid var(--line);
 }
 .progress-hero-copy em {
@@ -1300,7 +1301,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 .progress-hero-copy h2 {
   margin: 8px 0 6px;
@@ -1309,8 +1310,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .progress-hero-copy p {
   margin: 0;
   max-width: 36ch;
-  color: #6e655f;
-  font: 500 13px/1.4 var(--font-serif), serif;
+  color: #a4bec5;
+  font: 500 15px/1.4 var(--font-sans), sans-serif;
 }
 .progress-hero-orb {
   width: 72px;
@@ -1319,7 +1320,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: rgba(255, 252, 247, 0.95);
+  background: rgba(8, 14, 18, 0.95);
   color: var(--coral);
   box-shadow: var(--shadow);
 }
@@ -1337,12 +1338,12 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 14px 8px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 252, 247, 0.95);
+  background: rgba(8, 14, 18, 0.95);
 }
 .progress-stat-row b { font: 500 22px var(--font-serif), serif; }
-.progress-stat-row span { color: var(--muted); font: 500 10px var(--font-sans), sans-serif; text-transform: uppercase; letter-spacing: 0.06em; }
+.progress-stat-row span { color: var(--muted); font: 500 12px var(--font-sans), sans-serif; text-transform: uppercase; letter-spacing: 0.06em; }
 .progress-stat-row .xp svg { color: var(--lavender); }
-.progress-stat-row .coins svg { color: #c69a5e; }
+.progress-stat-row .coins svg { color: #e0be7b; }
 .progress-stat-row .streak svg { color: var(--coral); }
 .progress-section { margin: 14px 22px 0; }
 .progress-section > em {
@@ -1351,7 +1352,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 .progress-organ-grid {
   list-style: none;
@@ -1369,13 +1370,13 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 8px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255, 252, 247, 0.9);
+  background: rgba(8, 14, 18, 0.9);
 }
 .progress-organ-grid li.earned {
   border-color: color-mix(in srgb, var(--item-accent, var(--coral)) 35%, var(--line));
   background:
     radial-gradient(circle at 12% 20%, color-mix(in srgb, var(--item-accent, var(--coral)) 14%, transparent), transparent 55%),
-    rgba(255, 252, 247, 0.95);
+    rgba(8, 14, 18, 0.95);
 }
 .progress-organ-thumb {
   width: 44px;
@@ -1384,11 +1385,11 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   place-items: center;
   border-radius: 12px;
   border: 1px solid var(--line);
-  background: rgba(255, 248, 240, 0.95);
+  background: rgba(9, 16, 20, 0.95);
   overflow: hidden;
 }
-.progress-organ-copy b { display: block; font: 500 13px/1.15 var(--font-serif), serif; }
-.progress-organ-copy small { display: block; margin-top: 2px; color: var(--muted); font: 500 10px var(--font-sans), sans-serif; }
+.progress-organ-copy b { display: block; font: 500 15px/1.15 var(--font-sans), sans-serif; }
+.progress-organ-copy small { display: block; margin-top: 2px; color: var(--muted); font: 500 12px var(--font-sans), sans-serif; }
 .progress-badge-grid {
   list-style: none;
   padding: 0;
@@ -1404,7 +1405,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 11px 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255, 252, 247, 0.95);
+  background: rgba(8, 14, 18, 0.95);
 }
 .progress-badge-grid li.locked { opacity: 0.55; }
 .progress-badge-grid li.unlocked {
@@ -1417,11 +1418,11 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: rgba(255, 248, 240, 0.95);
+  background: rgba(9, 16, 20, 0.95);
   color: var(--coral);
 }
-.progress-badge-grid b { display: block; font: 500 14px var(--font-serif), serif; }
-.progress-badge-grid span { display: block; margin-top: 2px; color: var(--muted); font: 500 11px var(--font-sans), sans-serif; }
+.progress-badge-grid b { display: block; font: 500 14px var(--font-sans), sans-serif; }
+.progress-badge-grid span { display: block; margin-top: 2px; color: var(--muted); font: 500 13px var(--font-sans), sans-serif; }
 
 @media (max-width: 560px) {
   .progress-organ-grid { grid-template-columns: 1fr; }
@@ -1487,11 +1488,11 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
     height: min(76vh, 650px);
     transform: translateY(110%);
     border-radius: 26px;
-    background: #fffaf3;
+    background: #090f14;
   }
   .organ-library.open { transform: translateY(0); }
   .panel-heading .mobile-close { display: grid; margin-left: auto; margin-right: 7px; }
-  .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 40; border: 0; background: rgba(52,39,30,.24); backdrop-filter: blur(5px); }
+  .drawer-backdrop { display: block; position: fixed; inset: 0; z-index: 40; border: 0; background: rgba(17, 26, 32, 0.24); backdrop-filter: blur(5px); }
   .organ-list { display: grid; grid-template-columns: 1fr 1fr; }
   .organ-item { min-height: 76px; }
   .info-panel { height: auto; margin-top: 10px; display: block; border-radius: 22px; }
@@ -1505,7 +1506,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   .auto-rotate { bottom: 82px; right: 10px; }
   .view-caption { left: 12px; bottom: 84px; }
   .tip-note { width: 130px; min-height: 113px; padding: 11px; }
-  .tip-note p { font-size: 12px; }
+  .tip-note p { font-size: 14px; }
   .callout-body { width: 148px; top: -26px; }
   .compare-strip { grid-template-columns: 1fr auto 1fr auto; }
   .compare-strip dl { display: none; }
@@ -1531,7 +1532,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .workspace-view {
   border: 1px solid var(--line);
   border-radius: 28px;
-  background: rgba(255, 251, 244, 0.72);
+  background: rgba(9, 15, 19, 0.72);
   box-shadow: var(--shadow);
   padding: 28px 30px 32px;
 }
@@ -1548,7 +1549,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 11px var(--font-sans), sans-serif;
+  font: 500 13px var(--font-sans), sans-serif;
 }
 
 .workspace-view-hero h1 {
@@ -1559,14 +1560,14 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 
 .workspace-view-hero p {
   margin: 0;
-  color: #6e655f;
-  font: 500 15px/1.5 var(--font-serif), serif;
+  color: #a4bec5;
+  font: 500 15px/1.5 var(--font-sans), sans-serif;
 }
 
 .workspace-empty {
   margin: 12px 0 0;
   color: var(--muted);
-  font: 500 15px/1.45 var(--font-serif), serif;
+  font: 500 15px/1.45 var(--font-sans), sans-serif;
 }
 
 .systems-list {
@@ -1593,7 +1594,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 
 .system-block > header h2 {
@@ -1603,15 +1604,15 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 
 .system-count {
   color: var(--muted);
-  font: 500 12px var(--font-serif), serif;
+  font: 500 14px var(--font-sans), sans-serif;
   white-space: nowrap;
 }
 
 .system-block > p {
   margin: 0 0 14px;
   max-width: 58ch;
-  color: #6e655f;
-  font: 500 14px/1.45 var(--font-serif), serif;
+  color: #a4bec5;
+  font: 500 14px/1.45 var(--font-sans), sans-serif;
 }
 
 .system-organ-row {
@@ -1629,7 +1630,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 10px 14px 10px 10px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 252, 247, 0.9);
+  background: rgba(8, 14, 18, 0.9);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.18s ease, transform 0.18s ease;
@@ -1642,14 +1643,14 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 
 .system-organ-chip b {
   display: block;
-  font: 500 16px/1.15 var(--font-serif), serif;
+  font: 500 16px/1.15 var(--font-sans), sans-serif;
 }
 
 .system-organ-chip small {
   display: block;
   margin-top: 3px;
   color: var(--muted);
-  font: 500 11px/1.3 var(--font-sans), sans-serif;
+  font: 500 13px/1.3 var(--font-sans), sans-serif;
 }
 
 .system-organ-chip svg {
@@ -1689,7 +1690,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .lesson-rail-item:hover,
 .lesson-rail-item.active {
   border-color: var(--line);
-  background: rgba(255, 252, 247, 0.95);
+  background: rgba(8, 14, 18, 0.95);
 }
 
 .lesson-rail-item.active {
@@ -1698,20 +1699,20 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 
 .lesson-rail-item b {
   display: block;
-  font: 500 15px/1.15 var(--font-serif), serif;
+  font: 500 15px/1.15 var(--font-sans), sans-serif;
 }
 
 .lesson-rail-item small {
   display: block;
   margin-top: 2px;
   color: var(--muted);
-  font: 500 11px var(--font-sans), sans-serif;
+  font: 500 13px var(--font-sans), sans-serif;
 }
 
 .lesson-sheet {
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: rgba(255, 252, 247, 0.92);
+  background: rgba(8, 14, 18, 0.92);
   padding: 22px 24px 24px;
 }
 
@@ -1727,7 +1728,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 
 .lesson-sheet-top h2 {
@@ -1737,7 +1738,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 
 .lesson-sheet-top small {
   color: var(--muted);
-  font: 500 13px/1.35 var(--font-serif), serif;
+  font: 500 15px/1.35 var(--font-sans), sans-serif;
 }
 
 .lesson-stamp {
@@ -1748,20 +1749,20 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   place-items: center;
   border-radius: 50%;
   border: 1px solid var(--line);
-  background: rgba(255, 248, 240, 0.9);
+  background: rgba(9, 16, 20, 0.9);
   overflow: hidden;
 }
 
 .lesson-summary {
   margin: 18px 0 14px;
-  font: 500 15px/1.45 var(--font-serif), serif;
+  font: 500 15px/1.45 var(--font-sans), sans-serif;
 }
 
 .lesson-plain {
   margin: 0 0 16px;
   padding: 14px 16px;
   border-left: 3px solid color-mix(in srgb, var(--item-accent, var(--coral)) 70%, transparent);
-  background: rgba(255, 248, 240, 0.7);
+  background: rgba(9, 16, 20, 0.7);
   border-radius: 0 14px 14px 0;
 }
 
@@ -1772,12 +1773,12 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 
 .lesson-plain p {
   margin: 6px 0 0;
-  font: 500 14px/1.45 var(--font-serif), serif;
+  font: 500 14px/1.45 var(--font-sans), sans-serif;
 }
 
 .lesson-facts {
@@ -1791,7 +1792,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(255, 252, 247, 0.85);
+  background: rgba(8, 14, 18, 0.85);
 }
 
 .lesson-facts dt {
@@ -1799,14 +1800,14 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   align-items: center;
   gap: 6px;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .lesson-facts dd {
   margin: 5px 0 0;
-  font: 500 13px/1.35 var(--font-serif), serif;
+  font: 500 15px/1.35 var(--font-sans), sans-serif;
 }
 
 .lesson-points {
@@ -1819,7 +1820,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   display: block;
   margin-top: 8px;
   color: var(--muted);
-  font: 500 11px/1.35 var(--font-sans), sans-serif;
+  font: 500 13px/1.35 var(--font-sans), sans-serif;
 }
 
 .tip-care {
@@ -1829,12 +1830,12 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
-  background: rgba(118, 157, 116, 0.08);
+  background: rgba(57, 86, 106, 0.08);
 }
 
 .tip-care svg { flex: none; color: var(--sage); margin-top: 2px; }
-.tip-care p { margin: 0; font: 500 11px/1.35 var(--font-serif), serif; }
-.tip-care b { display: block; margin-bottom: 3px; font: 500 12px var(--font-serif), serif; }
+.tip-care p { margin: 0; font: 500 13px/1.35 var(--font-sans), sans-serif; }
+.tip-care b { display: block; margin-bottom: 3px; font: 500 14px var(--font-sans), sans-serif; }
 
 .lesson-parts,
 .lesson-conditions {
@@ -1854,19 +1855,19 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 252, 247, 0.9);
+  background: rgba(8, 14, 18, 0.9);
 }
 
 .lesson-parts b {
   display: block;
-  font: 500 13px/1.2 var(--font-serif), serif;
+  font: 500 15px/1.2 var(--font-sans), sans-serif;
 }
 
 .lesson-parts span {
   display: block;
   margin-top: 3px;
   color: var(--muted);
-  font: 500 11px/1.3 var(--font-sans), sans-serif;
+  font: 500 13px/1.3 var(--font-sans), sans-serif;
 }
 
 .lesson-conditions ul {
@@ -1882,8 +1883,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 5px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: #6e655f;
-  font: 500 11px var(--font-sans), sans-serif;
+  color: #a4bec5;
+  font: 500 13px var(--font-sans), sans-serif;
 }
 
 .lesson-video {
@@ -1905,7 +1906,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 
 .lesson-video-frame {
@@ -1915,7 +1916,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   border: 1px solid var(--line);
   border-radius: 16px;
   overflow: hidden;
-  background: #1a1614;
+  background: #0a0e12;
 }
 
 .lesson-video-frame video {
@@ -1931,12 +1932,12 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 
 .lesson-points > div:first-child p {
   margin: 6px 0 0;
-  font: 500 14px/1.4 var(--font-serif), serif;
+  font: 500 14px/1.4 var(--font-sans), sans-serif;
 }
 
 .library-filters {
@@ -1953,20 +1954,20 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 7px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 252, 247, 0.85);
+  background: rgba(8, 14, 18, 0.85);
   cursor: pointer;
   color: var(--ink);
-  font: 500 12px var(--font-sans), sans-serif;
+  font: 500 14px var(--font-sans), sans-serif;
 }
 
 .library-filters button span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .library-filters button.active {
   border-color: color-mix(in srgb, var(--coral) 45%, var(--line));
-  background: rgba(235, 124, 107, 0.1);
+  background: rgba(23, 144, 151, 0.1);
 }
 
 .library-grid {
@@ -1998,7 +1999,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--coral);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -2006,8 +2007,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .library-fun {
   margin: 0 0 12px;
   max-width: 62ch;
-  color: #6e655f;
-  font: 500 13px/1.4 var(--font-serif), serif;
+  color: #a4bec5;
+  font: 500 15px/1.4 var(--font-sans), sans-serif;
 }
 
 .library-actions {
@@ -2044,7 +2045,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   border: 1px solid var(--line);
   background:
     radial-gradient(circle at 40% 30%, color-mix(in srgb, var(--item-accent, var(--coral)) 18%, transparent), transparent 55%),
-    rgba(255, 252, 247, 0.95);
+    rgba(8, 14, 18, 0.95);
   overflow: hidden;
 }
 
@@ -2053,7 +2054,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 
 .library-entry-copy h2 {
@@ -2064,13 +2065,13 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .library-entry-copy > small {
   display: block;
   color: var(--muted);
-  font: 500 12px/1.35 var(--font-serif), serif;
+  font: 500 14px/1.35 var(--font-sans), sans-serif;
 }
 
 .library-entry-copy > p {
   margin: 12px 0;
   max-width: 62ch;
-  font: 500 14px/1.45 var(--font-serif), serif;
+  font: 500 14px/1.45 var(--font-sans), sans-serif;
 }
 
 .library-entry-copy dl {
@@ -2082,14 +2083,14 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 
 .library-entry-copy dt {
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .library-entry-copy dd {
   margin: 3px 0 0;
-  font: 500 13px/1.35 var(--font-serif), serif;
+  font: 500 15px/1.35 var(--font-sans), sans-serif;
 }
 
 .library-conditions {
@@ -2105,8 +2106,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 5px 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  color: #6e655f;
-  font: 500 11px var(--font-sans), sans-serif;
+  color: #a4bec5;
+  font: 500 13px var(--font-sans), sans-serif;
 }
 
 @media (max-width: 900px) {
@@ -2141,8 +2142,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 0 0 22px;
   border: 1px solid var(--line);
   border-radius: 26px;
-  background: #fffaf2;
-  box-shadow: 0 30px 90px rgba(63, 42, 28, 0.24);
+  background: #091014;
+  box-shadow: 0 30px 90px rgba(0, 3, 6, 0.65);
   text-align: left;
   animation: modal-in 0.35s cubic-bezier(0.2, 0.85, 0.3, 1);
 }
@@ -2150,8 +2151,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .admin-hero {
   padding: 28px 26px 16px;
   background:
-    radial-gradient(circle at 88% 12%, rgba(111, 137, 192, 0.18), transparent 44%),
-    linear-gradient(160deg, #fff8ef, #fffaf2 60%);
+    radial-gradient(circle at 88% 12%, rgba(71, 88, 194, 0.18), transparent 44%),
+    linear-gradient(160deg, #091015, #091014 60%);
   border-bottom: 1px solid var(--line);
 }
 .admin-hero em {
@@ -2161,7 +2162,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
 }
 .admin-hero h2 {
   margin: 8px 0 6px;
@@ -2170,8 +2171,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .admin-hero p {
   margin: 0;
   max-width: 48ch;
-  color: #6e655f;
-  font: 500 13px/1.4 var(--font-serif), serif;
+  color: #a4bec5;
+  font: 500 15px/1.4 var(--font-sans), sans-serif;
 }
 .admin-tabs {
   display: grid;
@@ -2183,22 +2184,22 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   min-height: 38px;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: rgba(255, 252, 247, 0.9);
+  background: rgba(8, 14, 18, 0.9);
   cursor: pointer;
-  font: 500 13px var(--font-serif), serif;
+  font: 500 15px var(--font-sans), sans-serif;
 }
 .admin-tabs button.active {
-  background: rgba(111, 137, 192, 0.16);
-  color: #5a739f;
-  border-color: rgba(111, 137, 192, 0.35);
+  background: rgba(71, 88, 194, 0.16);
+  color: #97a4f7;
+  border-color: rgba(151, 164, 247, 0.35);
 }
 .admin-error {
   margin: 12px 22px 0;
   padding: 10px 12px;
   border-radius: 10px;
-  background: rgba(196, 84, 70, 0.1);
-  color: #a14538;
-  font-size: 12px;
+  background: rgba(23, 144, 151, 0.1);
+  color: #51d6d2;
+  font-size: 14px;
 }
 .admin-body { margin: 14px 22px 0; }
 .admin-toolbar {
@@ -2213,7 +2214,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .admin-toolbar select,
@@ -2224,9 +2225,9 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   min-height: 36px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: #fffefb;
+  background: #080d11;
   padding: 8px 10px;
-  font: 500 13px var(--font-serif), serif;
+  font: 500 15px var(--font-sans), sans-serif;
   color: var(--ink);
 }
 .admin-question-card textarea { min-height: 64px; resize: vertical; }
@@ -2241,23 +2242,23 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 14px;
 }
 .admin-primary {
-  background: linear-gradient(140deg, #6e88bd, #8ea4d4);
-  color: #fff;
+  background: linear-gradient(140deg, #4758c2, #4758c2);
+  color: #ffffff;
   border-color: transparent;
 }
 .admin-primary:disabled,
 .admin-secondary:disabled { opacity: 0.55; cursor: not-allowed; }
-.admin-secondary { background: rgba(255, 255, 255, 0.7); }
+.admin-secondary { background: rgba(7, 12, 16, 0.7); }
 .admin-hint {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 14px;
 }
 .admin-question-list {
   list-style: none;
@@ -2270,14 +2271,14 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 252, 247, 0.95);
+  background: rgba(8, 14, 18, 0.95);
   display: grid;
   gap: 10px;
 }
 .admin-question-card label {
   display: grid;
   gap: 4px;
-  font-size: 11px;
+  font-size: 13px;
   color: var(--muted);
 }
 .admin-question-head {
@@ -2298,8 +2299,8 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   border: 1px solid transparent;
 }
 .admin-choices label.correct {
-  border-color: rgba(111, 137, 192, 0.4);
-  background: rgba(111, 137, 192, 0.08);
+  border-color: rgba(151, 164, 247, 0.4);
+  background: rgba(71, 88, 194, 0.08);
 }
 .admin-icon-btn {
   width: 34px;
@@ -2315,7 +2316,7 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 .admin-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 12px;
+  font-size: 14px;
 }
 .admin-table th,
 .admin-table td {
@@ -2325,13 +2326,13 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   vertical-align: middle;
 }
 .admin-table th {
-  background: rgba(255, 248, 239, 0.9);
+  background: rgba(9, 16, 21, 0.9);
   color: var(--muted);
-  font: 500 10px var(--font-sans), sans-serif;
+  font: 500 12px var(--font-sans), sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
-.admin-table td strong { display: block; font: 500 13px var(--font-serif), serif; }
+.admin-table td strong { display: block; font: 500 15px var(--font-sans), sans-serif; }
 .admin-table td small { display: block; color: var(--muted); margin-top: 2px; }
 .admin-table tr.inactive { opacity: 0.55; }
 .admin-pill {
@@ -2339,11 +2340,11 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
   padding: 3px 8px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  font-size: 11px;
+  font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.admin-pill.admin { background: rgba(111, 137, 192, 0.14); color: #5a739f; }
+.admin-pill.admin { background: rgba(71, 88, 194, 0.14); color: #97a4f7; }
 .admin-row-actions { display: flex; gap: 6px; align-items: center; justify-content: flex-end; }
 .admin-inline-form {
   display: grid;
@@ -2360,3 +2361,116 @@ button.organ-card-image:focus-visible { outline: 2px solid #8b6fc4; outline-offs
 @media (prefers-reduced-motion: reduce) {
   *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
+
+
+/* =====================================================================
+   Kid-friendly layer (ages 8-14)
+   Vivid accents, rewards that feel like rewards, framed artwork,
+   and bigger quiz answers. Safe to delete this block to fall back to
+   the plain dark specimen-lab theme.
+   ===================================================================== */
+
+:root {
+  --coral: #33e6d9;      /* primary: bright teal */
+  --lavender: #b2a4ff;   /* secondary: bright indigo */
+  --sage: #56f0a0;       /* success: mint */
+  --amber: #ffc83d;      /* rewards: gold */
+  --pink: #ff7ad9;       /* highlights */
+}
+
+/* Primary buttons: vivid teal -> blue, still readable with white text */
+.lesson-button {
+  min-height: 48px;
+  background: linear-gradient(110deg, #0c9f98, #2272d8);
+  box-shadow: 0 10px 26px rgba(34, 114, 216, 0.38);
+  font-weight: 700;
+}
+
+/* Rewards: coins, XP and streak glow like game currency */
+.progress-chip {
+  height: 46px;
+  padding: 0 16px;
+  gap: 14px;
+  border: 1px solid rgba(255, 200, 61, 0.5);
+  background:
+    linear-gradient(135deg, rgba(255, 200, 61, 0.18), rgba(255, 122, 217, 0.12)),
+    rgba(9, 15, 19, 0.92);
+  box-shadow: 0 0 20px rgba(255, 200, 61, 0.2);
+}
+.progress-chip span { font-size: 15px; font-weight: 700; gap: 6px; }
+.progress-chip span:nth-child(1) svg { color: #ffc83d; }
+.progress-chip span:nth-child(2) svg { color: #5ef0e4; }
+.progress-chip span:nth-child(3) svg { color: #ff8a3d; }
+.progress-chip:hover { box-shadow: 0 0 26px rgba(255, 200, 61, 0.36); }
+.quiz-stars { color: var(--amber); filter: drop-shadow(0 0 6px rgba(255, 200, 61, 0.6)); }
+.quiz-new-badges li {
+  border-color: rgba(255, 200, 61, 0.55);
+  box-shadow: 0 0 22px rgba(255, 200, 61, 0.22);
+}
+
+/* Artwork cards: frame the cream illustration like a specimen slide,
+   tinted by the organ's body-system color */
+.learning-cards .organ-card-image,
+.modal-figure,
+.modal-demo {
+  border-radius: 18px;
+  border: 2px solid color-mix(in srgb, var(--item-accent, #33e6d9) 65%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--item-accent, #33e6d9) 30%, transparent);
+}
+
+/* Quiz: bigger targets, clearer feedback */
+.quiz-options > p { font-size: 20px; line-height: 1.4; font-weight: 700; }
+.quiz-options { gap: 12px; }
+.quiz-options button {
+  min-height: 62px;
+  padding: 14px 18px;
+  grid-template-columns: 38px 1fr;
+  gap: 14px;
+  border-width: 2px;
+  border-radius: 18px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.quiz-options button:hover:not(:disabled) {
+  border-color: var(--item-accent, #33e6d9);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--item-accent, #33e6d9) 35%, transparent);
+}
+.quiz-choice-index { width: 38px; height: 38px; font-size: 16px; font-weight: 700; color: var(--ink); }
+.quiz-options button.correct {
+  border-color: #56f0a0;
+  background: rgba(86, 240, 160, 0.16);
+  box-shadow: 0 0 0 2px rgba(86, 240, 160, 0.25), 0 0 26px rgba(86, 240, 160, 0.32);
+  animation: correct-pop 0.35s ease;
+}
+.quiz-options button.correct .quiz-choice-index { background: #56f0a0; border-color: #56f0a0; color: #05241a; }
+.quiz-options button.wrong {
+  border-color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.14);
+}
+.quiz-options button.wrong .quiz-choice-index { background: #ff6b6b; border-color: #ff6b6b; color: #2a0709; }
+@keyframes correct-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.025); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quiz-options button.correct { animation: none; }
+}
+
+/* Fit-and-finish for the larger type */
+.brand { gap: 10px; }
+.brand em { font-size: 12px; }
+.quiz-options > p { font-family: var(--font-sans), sans-serif; }
+.key-facts { gap: 8px; }
+.key-facts > div { grid-template-columns: 122px 1fr; }
+.key-facts dt { font-size: 14px; }
+.key-facts dd { font-size: 14px; line-height: 1.3; }
+
+/* Keep the right-hand panel compact so "View lesson" stays on screen */
+.info-panel h2 { margin: 10px 0 8px; }
+.key-facts { gap: 6px; }
+.key-facts > div { grid-template-columns: 98px 1fr; gap: 6px; }
+.key-facts dt { font-size: 13.5px; gap: 6px; }
+.key-facts dd { font-size: 13px; line-height: 1.25; }
+.medical-note, .fun-note { margin-top: 10px; padding: 8px 10px; }
+.medical-note p, .fun-note p { font-size: 12.5px; line-height: 1.3; }

@@ -54,7 +54,7 @@ function dotTexture(hex: string) {
 
   ctx.beginPath();
   ctx.arc(c, c, size * 0.3, 0, TAU);
-  ctx.fillStyle = "rgba(48, 32, 24, 0.22)";
+  ctx.fillStyle = "rgba(0, 6, 10, 0.4)";
   ctx.fill();
 
   ctx.beginPath();
