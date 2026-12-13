@@ -146,19 +146,19 @@ export class AnatomyViewer {
   // ---------------------------------------------------------------- scene
 
   private buildEnvironment() {
-    this.scene.add(new THREE.AmbientLight(0xffffff, 0.42));
-    this.scene.add(new THREE.HemisphereLight(0xfff8ee, 0x33252d, 0.72));
+    this.scene.add(new THREE.AmbientLight(0xbfe6ee, 0.3));
+    this.scene.add(new THREE.HemisphereLight(0xcdeff5, 0x0a1b25, 0.6));
 
     const key = new THREE.DirectionalLight(0xfff3e7, 3.5);
     key.position.set(4.8, 6.5, 6.8);
     this.scene.add(key);
-    const fill = new THREE.DirectionalLight(0xe6ecff, 1.12);
+    const fill = new THREE.DirectionalLight(0x9fb4ff, 1.0);
     fill.position.set(-4.5, 1.2, 5.2);
     this.scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xffb7a5, 1.6);
+    const rim = new THREE.DirectionalLight(0x4fe0d6, 2.2);
     rim.position.set(-4, 3.5, -5.5);
     this.scene.add(rim);
-    const warm = new THREE.PointLight(0xff8d70, 0.72, 11, 2);
+    const warm = new THREE.PointLight(0x3fc7c2, 0.9, 11, 2);
     warm.position.set(-3, -1.4, 3.5);
     this.scene.add(warm);
     const glow = new THREE.PointLight(0xee7c6a, 0.5, 8, 2);
@@ -170,7 +170,7 @@ export class AnatomyViewer {
 
     this.plinth = new THREE.Mesh(
       new THREE.CylinderGeometry(2.3, 2.48, 0.34, 56),
-      new THREE.MeshStandardMaterial({ color: 0xead7c1, roughness: 0.78, metalness: 0 }),
+      new THREE.MeshStandardMaterial({ color: 0x16303c, roughness: 0.42, metalness: 0.35 }),
     );
     this.plinth.position.y = PLINTH_Y;
     this.scene.add(this.plinth);
@@ -181,7 +181,7 @@ export class AnatomyViewer {
         map: contactShadowTexture(),
         transparent: true,
         depthWrite: false,
-        opacity: 0.62,
+        opacity: 0.85,
         toneMapped: false,
       }),
     );
@@ -201,7 +201,7 @@ export class AnatomyViewer {
     this.scene.add(
       new THREE.Points(
         particleGeometry,
-        new THREE.PointsMaterial({ color: 0xe7a18e, size: 0.013, transparent: true, opacity: 0.16 }),
+        new THREE.PointsMaterial({ color: 0x6fe3dc, size: 0.014, transparent: true, opacity: 0.3 }),
       ),
     );
   }
@@ -212,8 +212,8 @@ export class AnatomyViewer {
     const width = 16;
     const height = 32;
     const data = new Uint8Array(width * height * 4);
-    const top = new THREE.Color(0xfff3e4);
-    const bottom = new THREE.Color(0x6b4f45);
+    const top = new THREE.Color(0xcfeef2);
+    const bottom = new THREE.Color(0x07161e);
     const mixed = new THREE.Color();
     for (let y = 0; y < height; y += 1) {
       mixed.copy(bottom).lerp(top, Math.pow(1 - y / (height - 1), 0.7));
@@ -667,9 +667,9 @@ function contactShadowTexture() {
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext("2d")!;
   const gradient = ctx.createRadialGradient(size / 2, size / 2, size * 0.04, size / 2, size / 2, size * 0.5);
-  gradient.addColorStop(0, "rgba(94, 62, 42, 0.62)");
-  gradient.addColorStop(0.45, "rgba(94, 62, 42, 0.26)");
-  gradient.addColorStop(1, "rgba(94, 62, 42, 0)");
+  gradient.addColorStop(0, "rgba(0, 6, 10, 0.62)");
+  gradient.addColorStop(0.45, "rgba(0, 6, 10, 0.26)");
+  gradient.addColorStop(1, "rgba(0, 6, 10, 0)");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
   const texture = new THREE.CanvasTexture(canvas);
